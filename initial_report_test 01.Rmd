@@ -1,0 +1,22 @@
+---
+title: "Initial Report Statistics and Big Data Analysis"
+author: "Johannes Laimighofer"
+date: "2026-10-18"
+output: pdf_document
+---
+
+## Dataset
+
+```{r}
+# Load the dataset
+x <- read.csv("Student Depression Dataset.csv")
+```
+
+Describe the dataset, where can it be found. Which variables does it contain? How many variables are in the dataset? Are they categorical, or numeric? Produce some basic statistics of your dataset, but keep in mind that the Document should be readable in the end. 
+
+## Plot
+
+Produce one graphic that you find interesting concerning your dataset. Give a short explanation why you choose this visualization. 
+
+
+
