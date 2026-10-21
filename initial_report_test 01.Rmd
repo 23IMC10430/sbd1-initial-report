@@ -12,8 +12,36 @@ output: pdf_document
 x <- read.csv("Student Depression Dataset.csv")
 ```
 
-Describe the dataset, where can it be found. Which variables does it contain? How many variables are in the dataset? Are they categorical, or numeric? Produce some basic statistics of your dataset, but keep in mind that the Document should be readable in the end. 
+Describe the data set, where can it be found. 
 
+Which variables does it contain? 
+
+How many variables are in the data set? 
+
+Are they categorical, or numeric? 
+
+Produce some basic statistics of your data set, but keep in mind that the Document should be readable in the end.
+
+1.    Overview of all the 18 variables was created by running str(x).
+
+2.a)  Work Pressure has for almost every participant the value 0 => analysed by creating a table(x$Work.Pressure). 
+      Output =     0     2     5 
+               27898     1     2 => no further examination of that variable!
+               
+  b) Job.Satisfaction => same situation; tested by creating a table(x$Job.Satisfaction).
+     Output =     0     1     2     3     4 
+              27893     2     3     1     2 
+  
+  c) Profession => same situation; tested by creating a table(x$Profession).
+     Output = Architect                   Chef         Civil Engineer         Content Writer       Digital Marketer 
+                     8                      2                      1                      2                      3 
+                Doctor Educational Consultant           Entrepreneur                 Lawyer                Manager 
+                     2                      1                      1                      1                      1 
+            Pharmacist                Student                Teacher         UX/UI Designer 
+                     2                  27870                      6                      1 
+  
+  
+   
 ## Plot
 
 Produce one graphic that you find interesting concerning your dataset. Give a short explanation why you choose this visualization. 
