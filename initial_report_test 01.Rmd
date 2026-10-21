@@ -13,20 +13,31 @@ x <- read.csv("Student Depression Dataset.csv")
 ```
 
 1. Describe the data set, where can it be found. 
-   The "Student Depression Dataset" analyses the mental health trends & predictions among students.
-   You can find it on kaggle.com: https://www.kaggle.com/datasets/hopesb/student-depression-dataset
    
-   About the data set:
-   
+   The “Student Depression Dataset” is used to analyze mental health trends and predictors of depression among students.
+   It is available on Kaggle: https://www.kaggle.com/datasets/hopesb/student-depression-dataset. 
+   (Note: the dataset is tagged as synthetic on the website)
+
+   The data is provided in a CSV file, where each row represents one student (data point). The features contain
+   demographic information (e.g. Age, Gender, City), academic factors (e.g. Academic.Pressure,
+   Study.Satisfaction), work-related factors (e.g. Profession, Work.Pressure) and lifestyle habits (e.g.
+   Sleep.Duration, Dietary.Habits) of every student. 
+   The mental health background of every subject is described by the variable Family.History.of.Mental.Illness. 
+   The target variable (Depression), shows binary variables (yes/no), though which the suitability of the dataset 
+   is higher when it comes to classification tasks.
+
+   The dataset serves for research in psychology, data science and education. Identifying the factors that
+   contribute to student depression is highly important, because it can support the design of proactive early 
+   intervention strategies was mentioned on kaggle. 
 
 2. Which variables does it contain? 
    
 
-3. How many variables are in the data set? 
+3. How many variables are in the dataset? 
 
 4. Are they categorical, or numeric? 
 
-5. Produce some basic statistics of your data set, but keep in mind that the Document should be readable in the end.
+5. Produce some basic statistics of your dataset, but keep in mind that the Document should be readable in the end.
 
   5.1.    Overview of all the 18 variables was created by running str(x).
 
