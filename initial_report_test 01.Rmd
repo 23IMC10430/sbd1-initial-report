@@ -28,7 +28,7 @@ x <- read.csv("Student Depression Dataset.csv")
 
    The dataset serves for research in psychology, data science and education. Identifying the factors that
    contribute to student depression is highly important, because it can support the design of proactive early 
-   intervention strategies was mentioned on kaggle. xxxxxx
+   intervention strategies.
 
 2. Which variables does it contain? 
    
@@ -63,5 +63,19 @@ x <- read.csv("Student Depression Dataset.csv")
 
 Produce one graphic that you find interesting concerning your dataset. Give a short explanation why you choose this visualization. 
 
+I chose a bar chart showing the share of depressed students for each level of academic pressure, because it answers one clear question: does the depression rate rise as academic pressure increases? Academic pressure is an ordinal variable with five levels, so a bar for each level is the most natural and readable way to compare them. I plotted percentages instead of absolute counts because the groups differ in size, and percentages make them directly comparable. The dashed line marks the overall depression rate as a reference point. The chart shows a clear, almost linear increase from about 19 % at the lowest pressure level to about 86 % at the highest. This suggests that academic pressure is strongly associated with depression in this dataset. However, the chart shows a correlation and does not prove a causal effect.
+
+d <- subset(x, Academic.Pressure > 0)
+share <- tapply(d$Depression, d$Academic.Pressure, mean) * 100
+
+bp <- barplot(share,
+              ylim = c(0, 100),
+              col = "steelblue",
+              border = NA,
+              xlab = "Academic Pressure (1 = low, 5 = high)",
+              ylab = "Share of depressed students (%)",
+              main = "Depression rate by academic pressure")
+text(bp, share + 4, paste0(round(share), "%"))
+abline(h = mean(d$Depression) * 100, lty = 2, col = "grey40")
 
 
