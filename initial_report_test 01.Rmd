@@ -28,7 +28,7 @@ x <- read.csv("Student Depression Dataset.csv")
 
    The dataset serves for research in psychology, data science and education. Identifying the factors that
    contribute to student depression is highly important, because it can support the design of proactive early 
-   intervention strategies was mentioned on kaggle. 
+   intervention strategies was mentioned on kaggle. xxxxxx
 
 2. Which variables does it contain? 
    
