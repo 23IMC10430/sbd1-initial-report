@@ -12,30 +12,47 @@ output: pdf_document
 x <- read.csv("Student Depression Dataset.csv")
 ```
 
-1. Describe the data set, where can it be found. 
-   
+   1.  Describe the data set, where can it be found. 
+  
    The “Student Depression Dataset” is used to analyze mental health trends and predictors of depression among students.
    It is available on Kaggle: https://www.kaggle.com/datasets/hopesb/student-depression-dataset. 
-   (Note: the dataset is tagged as synthetic on the website)
 
    The data is provided in a CSV file, where each row represents one student (data point). The features contain
-   demographic information (e.g. Age, Gender, City), academic factors (e.g. Academic.Pressure,
-   Study.Satisfaction), work-related factors (e.g. Profession, Work.Pressure) and lifestyle habits (e.g.
-   Sleep.Duration, Dietary.Habits) of every student. 
-   The mental health background of every subject is described by the variable Family.History.of.Mental.Illness. 
-   The target variable (Depression), shows binary variables (yes/no), though which the suitability of the dataset 
-   is higher when it comes to classification tasks.
+   demographic information (e.g.: Age, Gender, City), academic factors (e.g.: Academic.Pressure,
+   Study.Satisfaction), work-related factors (e.g.: Profession, Work.Pressure) and lifestyle habits (e.g.: Sleep.Duration, Dietary.Habits) of
+   every student. 
+   The mental health background of every subject is described by the variable "Family.History.of.Mental.Illness". 
+   The target variable (Depression), shows a binary variable (0/1), so the dataset is suitable for classification tasks
 
    The dataset serves for research in psychology, data science and education. Identifying the factors that
    contribute to student depression is highly important, because it can support the design of proactive early 
-   intervention strategies.
+   intervention strategies (Note: the dataset is tagged as synthetic on the website, so I assume that the aim is to test how a strategy to prevent
+   this kind of problem can get created if data is available on this topic).
 
 2. Which variables does it contain? 
    
+   The dataset contains information about students’ demographics, academic situation, lifestyle and mental health:
+
+   Demographics: id, Gender, Age, City, Profession
+   Academic/work situation: Academic.Pressure, Work.Pressure, CGPA, Study.Satisfaction, Job.Satisfaction, Degree,
+   Work.Study.Hours
+   Lifestyle: Sleep.Duration, Dietary.Habits, Financial.Stress
+   Mental health: Have.you.ever.had.suicidal.thoughts.., Family.History.of.Mental.Illness
+   Target variable: Depression (1 = depressed, 0 = not depressed)
 
 3. How many variables are in the dataset? 
 
-4. Are they categorical, or numeric? 
+   dim(x) = 27901    18
+   The dataset contains 18 variables and 27901 observations (students).
+
+4. Are they categorical or numeric? 
+
+   Numeric (continuous) => Age, CGPA, Work.Study.Hours
+   Numeric (ordinal scale 0–5) => Academic.Pressure, Work.Pressure, Study.Satisfaction, Job.Satisfaction, Financial.Stress
+   Categorical => Gender, City, Profession, Sleep.Duration, Dietary.Habits, Degree, Have.you.ever.had.suicidal.thoughts..,
+   Family.History.of.Mental.Illness
+   Binary (target) => Depression
+   Identifier => id (no analytical meaning)
 
 5. Produce some basic statistics of your dataset, but keep in mind that the Document should be readable in the end.
 
@@ -58,7 +75,44 @@ x <- read.csv("Student Depression Dataset.csv")
                           2                  27870                      6                      1 
   
   
-   
+#An overview of all 18 variables can be obtained with str(x):
+
+r
+str(x)
+
+Variables with almost no variation
+
+Three variables carry almost no information, because nearly all respondents are students and not employees. Out of 27,901 students:
+
+Work.Pressure is 0 for 27,898.
+Job.Satisfaction is 0 for 27,893.
+Profession is “Student” for 27,870.
+
+These three variables are therefore excluded from further analysis.
+
+r
+table(x$Work.Pressure)
+table(x$Job.Satisfaction)
+sum(x$Profession == "Student")
+
+Summary of the numeric variables
+
+r
+num_vars <- c("Age", "CGPA", "Academic.Pressure", "Study.Satisfaction",
+              "Financial.Stress", "Work.Study.Hours")
+summary(x[num_vars])
+
+The average student is about 26 years old, has a CGPA of 7.66 (scale 0–10) and studies or works about 7 hours per day. Missing values are rare: only 3 are missing, all in Financial.Stress.
+
+Target variable
+
+r
+table(x$Depression)
+round(prop.table(table(x$Depression)) * 100, 1)
+
+16,336 students (58.6 %) are classified as depressed and 11,565 (41.4 %) are not. The two classes are therefore reasonably balanced.
+
+
 ## Plot
 
 Produce one graphic that you find interesting concerning your dataset. Give a short explanation why you choose this visualization. 
